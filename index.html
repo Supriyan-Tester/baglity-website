@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baglity – Premium Maternity Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&family=Archivo+Black&family=Sour+Gummy:wght@400&display=swap" rel="stylesheet">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y94329JLHE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y94329JLHE');
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #080808;
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #starsCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-svg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 560px;
+    padding: 60px 48px 52px;
+    text-align: center;
+  }
+
+  .top-rule { display: flex; align-items: center; gap: 14px; justify-content: center; margin-bottom: 28px; }
+  .top-rule .line { flex: 1; max-width: 70px; height: 1px; background: linear-gradient(90deg, transparent, #C9A96E); }
+  .top-rule .line.r { background: linear-gradient(90deg, #C9A96E, transparent); }
+  .top-rule .diamond { width: 7px; height: 7px; background: #C9A96E; transform: rotate(45deg); }
+
+  .logo-text {
+    font-size: 64px;
+    font-weight: 600;
+    letter-spacing: 18px;
+    color: #F5EDD8;
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow: 0 0 30px #C9A96E66, 0 0 60px #C9A96E22;
+    margin-bottom: 10px;
+  }
+
+  .sub {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #E8C060;
+    text-transform: uppercase;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    text-align: center;
+    display: block;
+    width: 100%;
+    text-indent: -18px;
+  }
+
+  .mid-ornament { margin: 28px auto; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .mid-ornament .mline { width: 60px; height: 1px; background: #C9A96EBB; }
+  .mid-ornament .star { color: #E8C88A; font-size: 16px; opacity: 1; }
+
+  .products { display: flex; gap: 20px; justify-content: center; margin: 22px 0; }
+
+  .pbox {
+    width: 200px;
+    max-width: 200px;
+    border: 1px solid #6A5A3A;
+    position: relative;
+    overflow: hidden;
+    background: rgba(20,16,8,0.8);
+    cursor: pointer;
+    transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s;
+  }
+  .pbox:hover {
+    border-color: #C9A96E;
+    box-shadow: 0 0 24px #C9A96E55, 0 0 50px #C9A96E22, inset 0 0 24px #C9A96E0A;
+    transform: translateY(-5px);
+  }
+  .pbox::before { content:''; position:absolute; inset:0; border:1px solid #C9A96E22; pointer-events:none; z-index:1; transition:border-color 0.35s; }
+  .pbox:hover::before { border-color:#C9A96E55; }
+  .pbox::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,#C9A96E00,#C9A96E0D,#C9A96E00); opacity:0; transition:opacity 0.35s; z-index:2; pointer-events:none; }
+  .pbox:hover::after { opacity:1; }
+
+  .pimg {
+    width: 100%;
+    height: 190px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10,10,10,0.8);
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    max-height: 190px;
+  }
+  .pimg img { width:100%; height:100%; object-fit:cover; object-position: center top; display:block; transition:transform 0.4s; }
+  .pbox:hover .pimg img { transform:scale(1.05); }
+
+  .pname {
+    padding: 14px 10px;
+    border-top: 1px solid #1E1E1E;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #E8C060;
+    text-transform: uppercase;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    background: rgba(5,5,5,0.9);
+    position: relative;
+    z-index: 3;
+    transition: color 0.35s, background 0.35s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .pbox:hover .pname { color:#F5EDD8; background:rgba(30,20,5,0.95); border-top-color:#C9A96E44; }
+
+  .tagline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 18px 0 24px;
+  }
+  .tagline .tline { flex: 1; max-width: 50px; height: 1px; background: linear-gradient(90deg, transparent, #C9A96E); }
+  .tagline .tline.r { background: linear-gradient(90deg, #C9A96E, transparent); }
+  .tagline .ttext {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #E8C060;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #6A5A3A;
+    color: #F5EDD8;
+    padding: 16px 48px;
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-family: 'Josefin Sans', sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+    box-shadow: none;
+    transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s;
+    text-decoration: none;
+  }
+  .wa-btn:hover { border-color:#C9A96E; box-shadow:0 0 18px #C9A96E55,0 0 40px #C9A96E22,inset 0 0 20px #C9A96E0A; transform:translateY(-2px); }
+  .wa-btn::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,#C9A96E00,#C9A96E0D,#C9A96E00); opacity:0; transition:opacity 0.35s; pointer-events:none; }
+  .wa-btn:hover::after { opacity:1; }
+  .wa-icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* Warranty inline link (below WhatsApp button) */
+  .warranty-inline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #C9A96EBB;
+    text-transform: uppercase;
+  }
+  .warranty-link {
+    color: #E8C060;
+    text-decoration: none;
+    border-bottom: 1px solid #E8C06055;
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: 2px;
+  }
+  .warranty-link:hover {
+    color: #F5EDD8;
+    border-color: #F5EDD8AA;
+  }
+
+  /* Warranty footer section */
+  .warranty-footer {
+    width: 100%;
+    margin: 32px 0 0;
+    background: rgba(20,14,6,0.85);
+    border: 1px solid #6A5A3A;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .warranty-footer:hover {
+    border-color: #C9A96E;
+    box-shadow: 0 0 20px #C9A96E22;
+  }
+  .warranty-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #C9A96E08, transparent, #C9A96E08);
+    pointer-events: none;
+  }
+  .warranty-footer-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #C9A96E55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .warranty-footer-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #F5EDD8;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .warranty-footer-desc {
+    font-family: 'Sour Gummy', sans-serif;
+    font-size: 13px;
+    color: #C9A96EBB;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .warranty-footer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #C9A96E;
+    color: #E8C060;
+    padding: 12px 28px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: transparent;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+  }
+  .warranty-footer-btn:hover {
+    background: #C9A96E;
+    color: #080808;
+    box-shadow: 0 0 20px #C9A96E55;
+    transform: translateY(-2px);
+  }
+
+  .social-row { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:28px; }
+  .social-icon {
+    width: 42px; height: 42px;
+    border: 1px solid #6A5A3A;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; background: rgba(20,16,8,0.8);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .social-icon:hover { border-color:#C9A96E; box-shadow:0 0 18px #C9A96E55, 0 0 40px #C9A96E22; transform: translateY(-2px); }
+  .social-icon svg { width:18px; height:18px; }
+
+  .social-label { font-size:9px; letter-spacing:4px; color:#F0D898; font-family:'Josefin Sans',sans-serif; font-weight:600; text-transform:uppercase; margin-top:20px; margin-bottom:12px; display:flex; align-items:center; justify-content:center; gap:10px; }
+
+  .bottom-rule { margin-top:20px; display:flex; align-items:center; gap:14px; justify-content:center; }
+  .bottom-rule .line { flex:1; max-width:50px; height:1px; background:linear-gradient(90deg,transparent,#C9A96EBB); }
+  .bottom-rule .line.r { background:linear-gradient(90deg,#C9A96EBB,transparent); }
+  .bottom-rule span { font-size:11px; letter-spacing:5px; color:#F5EDD8; font-family:'Josefin Sans',sans-serif; font-weight:400; text-transform:uppercase; }
+
+  /* Online badge */
+  .online-badge {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(10,8,4,0.85);
+    border: 1px solid #C9A96E55;
+    padding: 7px 14px;
+    backdrop-filter: blur(6px);
+  }
+  .online-dot {
+    width: 12px;
+    height: 12px;
+    background: #25D366;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: blinkDot 1.6s ease-in-out infinite;
+    box-shadow: 0 0 8px #25D366AA;
+  }
+  @keyframes blinkDot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px #25D36699; }
+    50%       { opacity: 0.3; box-shadow: none; }
+  }
+  .online-text {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #F5EDD8;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+    @media (max-width: 480px) {
+    .logo-text { font-size: 48px; letter-spacing: 10px; }
+    .sub { font-size: 10px; letter-spacing: 3px; text-indent: -3px; white-space: nowrap; }
+    .wa-btn { font-size: 12px; letter-spacing: 3px; padding: 14px 24px; white-space: nowrap; }
+    .wrap { padding: 40px 20px 36px; }
+    .products { gap: 14px; }
+    .pbox { width: 44vw; }
+    .pimg { height: 44vw; }
+    .tagline .ttext { font-size: 9px; letter-spacing: 2px; }
+    .popup-title { font-size: 11px; letter-spacing: 3px; white-space: nowrap; }
+    .popup-desc { font-size: 11px; }
+    .popup-box { padding: 28px 14px 20px; width: 95%; }
+  }
+
+  /* Why Baglity section */
+  .why-wrap { width: 100%; margin: 32px 0 0; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .why-card {
+    background: rgba(20,14,6,0.85);
+    border: 1px solid #6A5A3A;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .why-card:hover { border-color: #C9A96E; box-shadow: 0 0 16px #C9A96E33; }
+  .why-icon { width: 54px; height: 54px; border: 1px solid #C9A96E55; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .why-icon svg { width: 28px; height: 28px; }
+  .why-title { font-family: 'Josefin Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #F5EDD8; text-transform: uppercase; }
+  .why-desc { font-family: 'Sour Gummy', sans-serif; font-size: 13px; color: #C9A96EBB; line-height: 1.8; }
+
+  .ticker-wrap { width: 100%; margin: 40px 0 22px; }
+  .ticker-label { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; font-family: 'Josefin Sans', sans-serif; font-size: 9px; letter-spacing: 3px; color: #C9A96E; text-transform: uppercase; }
+  .section-label { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 28px 0; font-family: 'Josefin Sans', sans-serif; font-size: 14px; letter-spacing: 4px; color: #C9A96E; text-transform: uppercase; font-weight: 600; }
+  .ticker-outer { width: 100%; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
+  .ticker-track { display: flex; gap: 16px; width: max-content; animation: tickerScroll 28s linear infinite; }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .review-card { flex-shrink: 0; width: 220px; background: rgba(20,14,6,0.85); border: 1px solid #6A5A3A; padding: 14px 16px; text-align: left; transition: border-color 0.3s; }
+  .review-card:hover { border-color: #C9A96E; }
+  .review-stars { color: #E8C060; font-size: 11px; letter-spacing: 2px; margin-bottom: 8px; }
+  .review-text { font-family: 'Sour Gummy', sans-serif; font-size: 11px; color: #F5EDD8; line-height: 1.7; margin-bottom: 10px; }
+  .review-author { font-family: 'Josefin Sans', sans-serif; font-size: 9px; letter-spacing: 2px; color: #C9A96E; text-transform: uppercase; }
+
+  .amazon-wrap { width: 100%; margin: 32px 0 0; }
+  .amazon-box { background: rgba(20,14,6,0.85); border: 1px solid #6A5A3A; padding: 24px 20px; text-align: center; position: relative; overflow: hidden; }
+  .amazon-box::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,#C9A96E08,transparent,#C9A96E08); pointer-events:none; }
+  .amazon-icon { width:58px; height:58px; border:1px solid #C9A96E55; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+  .amazon-icon svg { width:30px; height:30px; }
+  .amazon-title { font-family:'Josefin Sans',sans-serif; font-size:14px; font-weight:600; letter-spacing:3px; color:#F5EDD8; text-transform:uppercase; margin-bottom:14px; line-height:2; }
+  .amazon-text { font-family:'Sour Gummy',sans-serif; font-size:14px; color:#C9A96EBB; line-height:1.9; margin-bottom:18px; }
+  .amazon-text strong { color:#F5EDD8; font-weight:400; }
+  .amazon-saving { display:inline-flex; align-items:center; gap:8px; border:1px solid #C9A96E55; padding:8px 18px; font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:2px; color:#E8C060; text-transform:uppercase; }
+  .amazon-dot { width:7px; height:7px; background:#25D366; border-radius:50%; flex-shrink:0; }
+
+  .review-card.insta { border-color: #C9A96E33; }
+  .insta-badge { display:inline-flex; align-items:center; gap:4px; font-family:'Josefin Sans',sans-serif; font-size:8px; letter-spacing:1px; color:#C9A96E88; text-transform:uppercase; margin-bottom:6px; }
+  .insta-badge svg { width:10px; height:10px; }
+</style>
+</head>
+<body>
+
+<canvas id="starsCanvas"></canvas>
+
+<div class="online-badge">
+  <div class="online-dot"></div>
+  <span class="online-text">We are Online</span>
+</div>
+
+<svg class="bg-svg" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/><stop offset="40%" stop-color="#C9A96E" stop-opacity="0.9"/><stop offset="60%" stop-color="#F5EDD8" stop-opacity="0.7"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/><stop offset="50%" stop-color="#C9A96E" stop-opacity="0.8"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="p1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C9A96E" stop-opacity="0.10"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="p2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C9A96E" stop-opacity="0.07"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <polygon points="900,0 1440,0 1440,600 1100,700" fill="url(#p1)"/>
+  <polygon points="1050,0 1500,200 1350,700 950,500" fill="url(#p2)"/>
+  <polygon points="0,500 400,400 350,900 0,900" fill="url(#p1)"/>
+  <line x1="700" y1="0" x2="1500" y2="600" stroke="url(#g1)" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="720" y1="0" x2="1520" y2="600" stroke="#C9A96E" stroke-width="0.4" opacity="0.3"/>
+  <line x1="1500" y1="100" x2="900" y2="700" stroke="url(#g2)" stroke-width="1.2" filter="url(#glow)"/>
+  <line x1="0" y1="650" x2="500" y2="950" stroke="url(#g1)" stroke-width="1.2" filter="url(#glow)"/>
+  <g stroke="#C9A96E" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M16,60 L16,16 L60,16"/><path d="M1380,16 L1424,16 L1424,60"/>
+    <path d="M16,840 L16,884 L60,884"/><path d="M1380,884 L1424,884 L1424,840"/>
+  </g>
+  <rect x="12" y="12" width="1416" height="876" fill="none" stroke="#C9A96E" stroke-width="0.5" stroke-dasharray="5,14" opacity="0.15"/>
+</svg>
+
+<div class="wrap">
+
+  <div class="top-rule">
+    <div class="line"></div>
+    <div class="diamond"></div>
+    <div class="diamond" style="width:5px;height:5px;opacity:0.4;margin:0 -10px"></div>
+    <div class="diamond"></div>
+    <div class="line r"></div>
+  </div>
+
+  <div class="logo-text">Baglity</div>
+  <div class="sub">Your Perfect Travel Partner</div>
+
+  <div class="mid-ornament">
+    <div class="mline"></div>
+    <div class="star">✦</div>
+    <div class="mline"></div>
+  </div>
+
+  <div class="products">
+    <div class="pbox" onclick="openPopup('popup-black')" style="cursor:pointer">
+      <div class="pimg"><img src="black-bag-1.jpg" alt="Baglity Black Maternity Bag"></div>
+      <div class="pname">Maternity Bag — Black</div>
+    </div>
+    <div class="pbox" onclick="openPopup('popup-blue')" style="cursor:pointer">
+      <div class="pimg"><img src="blue-bag-1.jpg" alt="Baglity Blue Maternity Bag"></div>
+      <div class="pname">Maternity Bag — Blue</div>
+    </div>
+  </div>
+
+  <div class="tagline">
+    <div class="tline"></div>
+    <div class="ttext">Premium Maternity Collection</div>
+    <div class="tline r"></div>
+  </div>
+
+  <a class="wa-btn"
+     href="https://wa.me/918610323806?text=Hi%2C%20I%27m%20interested%20in%20Baglity%20maternity%20bags.%20Can%20you%20share%20more%20details%3F"
+     target="_blank">
+    <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M23.5 8.5A10.44 10.44 0 0 0 16 5.5a10.5 10.5 0 0 0-9.1 15.7L5.5 26.5l5.5-1.4A10.5 10.5 0 0 0 26.5 16a10.44 10.44 0 0 0-3-7.5zm-7.5 16a8.7 8.7 0 0 1-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.75 8.75 0 1 1 16 24.5zm4.8-6.5c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1.1-.3.2-.5.1a7.27 7.27 0 0 1-2.1-1.3 7.84 7.84 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.24 5.24 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 13.42 13.42 0 0 0 1.5.6 3.56 3.56 0 0 0 1.6.1 2.75 2.75 0 0 0 1.8-1.3 2.25 2.25 0 0 0 .2-1.3c-.2-.1-.4-.2-.7-.3z" fill="#fff"/></svg>
+    Get Yours on WhatsApp
+  </a>
+
+  <!-- WARRANTY LINK — spot 1: below WhatsApp button -->
+  <div class="warranty-inline">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Already a customer?
+    <a href="register.html" class="warranty-link">Register your warranty →</a>
+  </div>
+
+  <div class="bottom-rule" style="margin-top:28px; margin-bottom:0;"></div>
+
+  <div class="why-wrap">
+    <div class="section-label" style="margin-top:32px;">
+      <div class="mline" style="width:40px"></div>
+      <span>✦ Why Baglity ✦</span>
+      <div class="mline" style="width:40px"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="why-title">1 Year Warranty</div>
+        <div class="why-desc">Every bag comes with full warranty — we stand behind our quality</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="why-title">Made for Indian Moms</div>
+        <div class="why-desc">Designed for Indian hospital needs — fits everything from diapers to tiffin boxes</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="why-title">15+ Smart Pockets</div>
+        <div class="why-desc">Everything has its place — baby essentials always organised and within reach</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div class="why-title">Water Resistant</div>
+        <div class="why-desc">Premium material keeps your baby essentials dry in all conditions</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="why-title">Fast Delivery</div>
+        <div class="why-desc">Quick shipping across India — order today, receive before your due date</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="why-title">500+ Happy Moms</div>
+        <div class="why-desc">Trusted by mothers across India — join our growing Baglity family</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-rule" style="margin-top:28px; margin-bottom:0;"></div>
+
+  <div class="amazon-wrap">
+    <div class="section-label" style="margin-top:32px;">
+      <div class="mline" style="width:40px"></div>
+      <span>✦ Why Buy Direct From Us ✦</span>
+      <div class="mline" style="width:40px"></div>
+    </div>
+    <div class="amazon-box" style="margin-top:16px;">
+      <div class="amazon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div class="amazon-title">We're Not on Amazon, Flipkart or Meesho</div>
+      <div class="amazon-text">
+        Platforms like <strong>Amazon, Flipkart, Meesho, Myntra &amp; Nykaa</strong> charge sellers
+        <strong>up to 30% in commissions and hidden fees</strong> — which always gets added to your price.<br><br>
+        By buying directly from us on WhatsApp, <strong>you save that extra cost</strong> and get the
+        <strong>same original Baglity bag</strong> at a better price — with personal service, real warranty and we're always just one message away.
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:16px;">
+        <div class="amazon-saving" style="font-size:9px; padding:6px 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>No Amazon fees</div>
+        <div class="amazon-saving" style="font-size:9px; padding:6px 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>No Flipkart markup</div>
+        <div class="amazon-saving" style="font-size:9px; padding:6px 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>No Meesho resellers</div>
+        <div class="amazon-saving" style="font-size:9px; padding:6px 12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>100% Original bag</div>
+      </div>
+      <a class="wa-btn" href="https://wa.me/918610323806?text=Hi%2C%20I%27m%20interested%20in%20Baglity%20maternity%20bags.%20Can%20you%20share%20more%20details%3F" target="_blank" style="margin-top:4px;">
+        <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M23.5 8.5A10.44 10.44 0 0 0 16 5.5a10.5 10.5 0 0 0-9.1 15.7L5.5 26.5l5.5-1.4A10.5 10.5 0 0 0 26.5 16a10.44 10.44 0 0 0-3-7.5zm-7.5 16a8.7 8.7 0 0 1-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.75 8.75 0 1 1 16 24.5zm4.8-6.5c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1.1-.3.2-.5.1a7.27 7.27 0 0 1-2.1-1.3 7.84 7.84 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.24 5.24 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 13.42 13.42 0 0 0 1.5.6 3.56 3.56 0 0 0 1.6.1 2.75 2.75 0 0 0 1.8-1.3 2.25 2.25 0 0 0 .2-1.3c-.2-.1-.4-.2-.7-.3z" fill="#fff"/></svg>
+        From Baglity = Best Price
+      </a>
+    </div>
+  </div>
+
+  <div class="bottom-rule" style="margin-top:28px; margin-bottom:0;"></div>
+  <div class="ticker-wrap">
+    <div class="section-label">
+      <div class="mline" style="width:40px"></div>
+      <span>✦ What Our Customers Say ✦</span>
+      <div class="mline" style="width:40px"></div>
+    </div>
+    <div class="ticker-outer">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Best maternity bag I've ever used. Spacious and stylish!"</div><div class="review-author">— Priya S.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Water resistant and so many pockets. Perfect for hospital!"</div><div class="review-author">— Anitha R.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Looks premium and fits everything for my newborn. Love it!"</div><div class="review-author">— Meera K.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Got so many compliments at the hospital. Beautiful bag!"</div><div class="review-author">— Divya M.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Fast delivery and packaging was gorgeous. Highly recommend!"</div><div class="review-author">— Lakshmi P.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"The blue colour is stunning. My husband loves it too!"</div><div class="review-author">— Sneha T.</div></div>
+        <div class="review-card insta"><div class="insta-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#C9A96E" stroke="none"/></svg>Instagram</div><div class="review-text">"Add your Instagram comment here"</div><div class="review-author">— @username</div></div>
+        <div class="review-card insta"><div class="insta-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#C9A96E" stroke="none"/></svg>Instagram</div><div class="review-text">"Add your Instagram comment here"</div><div class="review-author">— @username</div></div>
+        <!-- Duplicate for loop -->
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Best maternity bag I've ever used. Spacious and stylish!"</div><div class="review-author">— Priya S.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Water resistant and so many pockets. Perfect for hospital!"</div><div class="review-author">— Anitha R.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Looks premium and fits everything for my newborn. Love it!"</div><div class="review-author">— Meera K.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Got so many compliments at the hospital. Beautiful bag!"</div><div class="review-author">— Divya M.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Fast delivery and packaging was gorgeous. Highly recommend!"</div><div class="review-author">— Lakshmi P.</div></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"The blue colour is stunning. My husband loves it too!"</div><div class="review-author">— Sneha T.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="social-label">
+    <svg width="70" height="12" viewBox="0 0 70 12" fill="none"><line x1="0" y1="6" x2="52" y2="6" stroke="#C9A96E" stroke-width="0.8" opacity="0.7"/><rect x="58" y="3" width="6" height="6" transform="rotate(45 61 6)" fill="#C9A96E" opacity="0.9"/></svg>
+    <span>Follow us</span>
+    <svg width="70" height="12" viewBox="0 0 70 12" fill="none"><rect x="4" y="3" width="6" height="6" transform="rotate(45 7 6)" fill="#C9A96E" opacity="0.9"/><line x1="18" y1="6" x2="70" y2="6" stroke="#C9A96E" stroke-width="0.8" opacity="0.7"/></svg>
+  </div>
+  <div class="social-row">
+    <a class="social-icon" href="#" target="_blank" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#C9A96E" stroke="none"/></svg></a>
+    <a class="social-icon" href="#" target="_blank" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a class="social-icon" href="#" target="_blank" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="#C9A96E" stroke="none"/></svg></a>
+    <a class="social-icon" href="#" target="_blank" title="Twitter / X"><svg viewBox="0 0 24 24" fill="#C9A96E" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    <a class="social-icon" href="#" target="_blank" title="Threads"><svg viewBox="0 0 24 24" fill="#C9A96E" stroke="none"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.5 12.068c0-3.51.85-6.362 2.495-8.42C5.845 1.344 8.599.161 12.18.136h.014c2.746.018 5.1.818 6.998 2.376 1.798 1.476 2.989 3.564 3.538 6.206l-2.017.387c-.457-2.18-1.417-3.875-2.852-5.036-1.492-1.203-3.457-1.833-5.662-1.846H12.18c-3.028.018-5.378 1.003-6.985 2.926C3.71 7.026 3 9.356 3 12.068c0 2.718.71 5.048 2.113 6.93C6.72 20.996 9.07 21.978 12.098 22h.088c2.506-.014 4.44-.72 5.748-2.1 1.37-1.443 2.054-3.603 2.054-6.042v-.368c-.09-1.696-.55-3.01-1.367-3.9-.756-.826-1.782-1.27-2.963-1.308-.163 0-.325.004-.487.014-.094.006-.188.015-.282.026.108.324.168.666.168 1.017 0 1.657-1.343 3.002-3 3.002s-3-1.345-3-3.002 1.343-3.002 3-3.002c.328 0 .643.053.938.15.366-1.14 1.063-2.032 2.036-2.63.845-.519 1.854-.785 2.974-.785h.028c1.758.023 3.24.691 4.28 1.933 1.056 1.26 1.624 3.082 1.73 5.42v.384c0 2.92-.857 5.52-2.481 7.242C19.27 23.116 16.954 24 14.186 24h-2z"/></svg></a>
+  </div>
+
+  <!-- WARRANTY FOOTER — spot 2: above final rule -->
+  <div class="bottom-rule" style="margin-top:28px; margin-bottom:0;"></div>
+  <div class="warranty-footer">
+    <div class="warranty-footer-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="warranty-footer-title">1 Year Warranty Included</div>
+    <div class="warranty-footer-desc">Every Baglity bag comes with a full 1-year warranty. Register your bag to activate it and stay updated on new collections &amp; exclusive offers.</div>
+    <a href="register.html" class="warranty-footer-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Activate Your Warranty
+    </a>
+  </div>
+
+  <div class="bottom-rule" style="margin-top:28px;">
+    <div class="line"></div>
+    <span>Baglity · India</span>
+    <div class="line r"></div>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('starsCanvas');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const sparkles = Array.from({length: 55}, (_, i) => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  size: Math.random() * 1.8 + 0.6,
+  opacity: Math.random(),
+  speed: Math.random() * 0.012 + 0.005,
+  phase: Math.random() * Math.PI * 2,
+  type: i % 3 === 0 ? 'cross' : i % 5 === 0 ? 'big_cross' : 'dot',
+  color: Math.random() > 0.5 ? '#C9A96E' : '#F5EDD8'
+}));
+
+const INIT_DELAYS = [30, 450, 870, 1290, 1710];
+
+class ShootingStar {
+  constructor(initDelay) {
+    this.waiting = true; this.waitTimer = 0; this.waitTarget = initDelay;
+    this.active = false; this.progress = 0; this._spawn();
+  }
+  _spawn() {
+    const W = canvas.width, H = canvas.height;
+    const edge = Math.floor(Math.random() * 3);
+    if (edge === 0)      { this.sx = Math.random() * W * 0.5;  this.sy = Math.random() * H * 0.3; }
+    else if (edge === 1) { this.sx = -10;                        this.sy = Math.random() * H * 0.5; }
+    else                 { this.sx = Math.random() * W * 0.4;  this.sy = -10; }
+    this.trailLen  = Math.random() * 140 + 160;
+    this.totalDist = this.trailLen + 200;
+    this.speed     = Math.random() * 1.2 + 0.8;
+    this.angle     = Math.PI / 4 + (Math.random() - 0.5) * 0.4;
+    this.color     = Math.random() > 0.4 ? '#C9A96E' : '#F5EDD8';
+    this.lineW     = Math.random() * 1 + 1.4;
+    this.progress  = 0;
+  }
+  update() {
+    if (this.waiting) { this.waitTimer++; if (this.waitTimer >= this.waitTarget) { this.waiting = false; this.active = true; this._spawn(); } return; }
+    if (this.active) { this.progress += this.speed; if (this.progress >= this.totalDist) { this.active = false; this.waiting = true; this.waitTimer = 0; this.waitTarget = 360 + Math.random() * 120; } }
+  }
+  opacity() {
+    const fi = 60, fo = 80;
+    if (this.progress < fi) return this.progress / fi;
+    if (this.progress > this.totalDist - fo) return Math.max(0, (this.totalDist - this.progress) / fo);
+    return 1;
+  }
+  draw() {
+    if (!this.active) return;
+    const op = this.opacity(); if (op <= 0) return;
+    const hx = this.sx + Math.cos(this.angle) * this.progress;
+    const hy = this.sy + Math.sin(this.angle) * this.progress;
+    const td = Math.min(this.progress, this.trailLen);
+    const tx = hx - Math.cos(this.angle) * td;
+    const ty = hy - Math.sin(this.angle) * td;
+    const a  = Math.floor(op * 255).toString(16).padStart(2,'0');
+    const grad = ctx.createLinearGradient(tx,ty,hx,hy);
+    grad.addColorStop(0, `${this.color}00`);
+    grad.addColorStop(0.6, `${this.color}${Math.floor(op*120).toString(16).padStart(2,'0')}`);
+    grad.addColorStop(1, `${this.color}${a}`);
+    ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(hx,hy);
+    ctx.strokeStyle=grad; ctx.lineWidth=this.lineW; ctx.lineCap='round'; ctx.stroke();
+    const gr = ctx.createRadialGradient(hx,hy,0,hx,hy,6);
+    gr.addColorStop(0,`${this.color}${a}`); gr.addColorStop(1,`${this.color}00`);
+    ctx.beginPath(); ctx.arc(hx,hy,6,0,Math.PI*2); ctx.fillStyle=gr; ctx.fill();
+  }
+}
+
+const shooters = INIT_DELAYS.map(d => new ShootingStar(d));
+
+function drawCross(x, y, size, op, color, big) {
+  ctx.save(); ctx.globalAlpha = op; ctx.strokeStyle = color;
+  ctx.lineWidth = big ? 0.9 : 0.7;
+  const arm = big ? size * 3.5 : size * 2.5;
+  ctx.beginPath(); ctx.moveTo(x-arm,y); ctx.lineTo(x+arm,y); ctx.moveTo(x,y-arm); ctx.lineTo(x,y+arm); ctx.stroke();
+  if (big) { ctx.lineWidth=0.4; ctx.beginPath(); ctx.moveTo(x-arm*.6,y-arm*.6); ctx.lineTo(x+arm*.6,y+arm*.6); ctx.moveTo(x+arm*.6,y-arm*.6); ctx.lineTo(x-arm*.6,y+arm*.6); ctx.stroke(); }
+  ctx.restore();
+}
+
+let frame = 0;
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  frame++;
+  sparkles.forEach(s => {
+    s.opacity = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(frame * s.speed + s.phase));
+    if (s.type === 'big_cross') drawCross(s.x, s.y, s.size, s.opacity*0.85, s.color, true);
+    else if (s.type === 'cross') drawCross(s.x, s.y, s.size, s.opacity*0.7, s.color, false);
+    else { ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI*2); ctx.fillStyle=s.color; ctx.globalAlpha=s.opacity; ctx.fill(); ctx.globalAlpha=1; }
+  });
+  shooters.forEach(s => { s.update(); s.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+<style>
+  .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .popup-overlay.active { display: flex; }
+  .popup-box { background: #0F0D0A; border: 2.5px solid #C9A96E; width: 92%; max-width: 480px; position: relative; padding: 32px 20px 24px; text-align: center; box-shadow: 0 8px 40px rgba(0,0,0,0.6); animation: popIn 0.35s ease; box-sizing: border-box; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: scale(1); } }
+  .popup-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; font-size: 14px; font-weight: 700; color: #000; cursor: pointer; background: #C9A96E; border: none; font-family: 'Josefin Sans', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px #C9A96EAA, 0 0 28px #C9A96E44; transition: background 0.2s, box-shadow 0.2s, transform 0.2s; z-index: 10; }
+  .popup-close:hover { background: #F5EDD8; box-shadow: 0 0 20px #C9A96ECC, 0 0 50px #C9A96E66; transform: scale(1.08); }
+  .popup-desc { font-family: 'Sour Gummy', sans-serif; font-size: 13px; font-weight: 400; font-style: normal; letter-spacing: 0.5px; color: #F0D898; line-height: 2; margin-bottom: 18px; text-align: center; padding: 0 4px; }
+  .popup-title { font-family: 'Josefin Sans', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 4px; color: #F5EDD8; text-transform: uppercase; margin-bottom: 14px; text-shadow: 0 0 20px #C9A96E44; white-space: nowrap; }
+  .popup-sub { font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 3px; color: #E8C060; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
+  .popup-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+  .popup-photo { width: 100%; aspect-ratio: 1; border: 1px solid #6A5A3A; background: rgba(20,16,8,0.8); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; cursor: pointer; }
+  .popup-photo:hover { border-color: #C9A96E; box-shadow: 0 0 10px #C9A96E33; }
+  .popup-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .popup-divider { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 20px; }
+  .popup-divider .dl { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #C9A96E88); }
+  .popup-divider .dl.r { background: linear-gradient(90deg, #C9A96E88, transparent); }
+  .popup-divider span { font-size: 10px; color: #C9A96E; opacity: 0.7; }
+  .popup-wa { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #6A5A3A; color: #F5EDD8; padding: 14px 24px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-family: 'Josefin Sans', sans-serif; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.6); text-decoration: none; transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s; position: relative; overflow: hidden; white-space: nowrap; width: 100%; box-sizing: border-box; }
+  .popup-wa:hover { border-color: #C9A96E; box-shadow: 0 0 18px #C9A96E55, 0 0 40px #C9A96E22; transform: translateY(-2px); }
+  .popup-wa-icon { width: 20px; height: 20px; flex-shrink: 0; }
+  .fullscreen-viewer { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.97); z-index: 200; align-items: center; justify-content: center; flex-direction: column; }
+  .fullscreen-viewer.active { display: flex; }
+  .fullscreen-viewer img { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; object-fit: contain; }
+  .fullscreen-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; font-size: 16px; font-weight: 700; color: #000; cursor: pointer; background: #C9A96E; border: none; font-family: 'Josefin Sans', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 14px #C9A96EAA; transition: background 0.2s, transform 0.2s; z-index: 30; }
+  .fullscreen-close:hover { background: #F5EDD8; transform: scale(1.08); }
+  .fullscreen-caption { margin-top: 16px; font-family: 'Josefin Sans', sans-serif; font-size: 9px; letter-spacing: 4px; color: #E8C060; text-transform: uppercase; }
+  .fullscreen-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(10,8,4,0.6); border: 1px solid #6A5A3A; color: #C9A96E; font-size: 20px; width: 48px; height: 48px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s, box-shadow 0.2s; z-index: 20; }
+  .fullscreen-nav:hover { border-color: #C9A96E; box-shadow: 0 0 18px #C9A96E66; }
+  .fullscreen-nav.prev { left: 24px; }
+  .fullscreen-nav.next { right: 24px; }
+  .swipe-panel { position: absolute; top: 0; width: 72px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; opacity: 0; transition: opacity 0.5s; z-index: 10; }
+  .swipe-panel.left { left: 0; background: linear-gradient(90deg, rgba(201,169,110,0.10), transparent); }
+  .swipe-panel.right { right: 0; background: linear-gradient(270deg, rgba(201,169,110,0.10), transparent); }
+  .swipe-panel.visible { opacity: 1; }
+  @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 8px #C9A96E55; opacity: 0.7; } 50% { box-shadow: 0 0 18px #C9A96EAA; opacity: 1; } }
+  .swipe-panel .sp-arrow { width: 36px; height: 36px; border: 1px solid #C9A96E88; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: pulseGlow 1.6s ease-in-out infinite; color: #C9A96E; font-size: 16px; }
+  .swipe-panel .sp-label { font-family: 'Josefin Sans', sans-serif; font-size: 8px; letter-spacing: 2px; color: #E8C060; text-transform: uppercase; writing-mode: vertical-rl; }
+  .swipe-panel.left .sp-label { transform: rotate(180deg); }
+  @media (hover: hover) and (pointer: fine) { .swipe-panel { display: none; } }
+  @media (hover: none) and (pointer: coarse) { .fullscreen-nav { display: none; } }
+</style>
+
+<!-- BLACK BAG POPUP -->
+<div class="popup-overlay" id="popup-black">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup('popup-black')">✕</button>
+    <div class="popup-title">Maternity Bag — Black</div>
+    <div class="popup-desc">Diaper Bag for Mothers for Travel with Warranty · Maternity Bag for Newborn Baby · Mothers Travelling Bag · Multipocket Water Resistant Baby Bag · Hospital Bag for Moms</div>
+    <div class="popup-gallery" id="gallery-black">
+      <div class="popup-photo" onclick="openFullscreen('black',0)"><img src="black-bag-1.jpg" alt="Black Bag 1"></div>
+      <div class="popup-photo" onclick="openFullscreen('black',1)"><img src="black-bag-2.jpg" alt="Black Bag 2"></div>
+      <div class="popup-photo" onclick="openFullscreen('black',2)"><img src="black-bag-3.jpg" alt="Black Bag 3"></div>
+      <div class="popup-photo" onclick="openFullscreen('black',3)"><img src="black-bag-4.jpg" alt="Black Bag 4"></div>
+      <div class="popup-photo" onclick="openFullscreen('black',4)"><img src="black-bag-5.jpg" alt="Black Bag 5"></div>
+      <div class="popup-photo" onclick="openFullscreen('black',5)"><img src="black-bag-6.jpg" alt="Black Bag 6"></div>
+    </div>
+    <div class="popup-divider"><div class="dl"></div><span>✦</span><div class="dl r"></div></div>
+    <a class="popup-wa" href="https://wa.me/918610323806?text=Hi%2C%20I%27m%20interested%20in%20the%20Baglity%20Black%20Maternity%20Bag.%20Can%20you%20share%20more%20details%3F" target="_blank">
+      <svg class="popup-wa-icon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M23.5 8.5A10.44 10.44 0 0 0 16 5.5a10.5 10.5 0 0 0-9.1 15.7L5.5 26.5l5.5-1.4A10.5 10.5 0 0 0 26.5 16a10.44 10.44 0 0 0-3-7.5zm-7.5 16a8.7 8.7 0 0 1-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.75 8.75 0 1 1 16 24.5zm4.8-6.5c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1.1-.3.2-.5.1a7.27 7.27 0 0 1-2.1-1.3 7.84 7.84 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.24 5.24 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 13.42 13.42 0 0 0 1.5.6 3.56 3.56 0 0 0 1.6.1 2.75 2.75 0 0 0 1.8-1.3 2.25 2.25 0 0 0 .2-1.3c-.2-.1-.4-.2-.7-.3z" fill="#fff"/></svg>
+      Get Yours on WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- BLUE BAG POPUP -->
+<div class="popup-overlay" id="popup-blue">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup('popup-blue')">✕</button>
+    <div class="popup-title">Maternity Bag — Blue</div>
+    <div class="popup-desc">Diaper Bag for Mothers for Travel with Warranty · Maternity Bag for Newborn Baby · Mothers Travelling Bag · Multipocket Water Resistant Baby Bag · Hospital Bag for Moms</div>
+    <div class="popup-gallery" id="gallery-blue">
+      <div class="popup-photo" onclick="openFullscreen('blue',0)"><img src="blue-bag-1.jpg" alt="Blue Bag 1"></div>
+      <div class="popup-photo" onclick="openFullscreen('blue',1)"><img src="blue-bag-2.jpg" alt="Blue Bag 2"></div>
+      <div class="popup-photo" onclick="openFullscreen('blue',2)"><img src="blue-bag-3.jpg" alt="Blue Bag 3"></div>
+      <div class="popup-photo" onclick="openFullscreen('blue',3)"><img src="blue-bag-4.jpg" alt="Blue Bag 4"></div>
+      <div class="popup-photo" onclick="openFullscreen('blue',4)"><img src="blue-bag-5.jpg" alt="Blue Bag 5"></div>
+      <div class="popup-photo" onclick="openFullscreen('blue',5)"><img src="blue-bag-6.jpg" alt="Blue Bag 6"></div>
+    </div>
+    <div class="popup-divider"><div class="dl"></div><span>✦</span><div class="dl r"></div></div>
+    <a class="popup-wa" href="https://wa.me/918610323806?text=Hi%2C%20I%27m%20interested%20in%20the%20Baglity%20Blue%20Maternity%20Bag.%20Can%20you%20share%20more%20details%3F" target="_blank">
+      <svg class="popup-wa-icon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M23.5 8.5A10.44 10.44 0 0 0 16 5.5a10.5 10.5 0 0 0-9.1 15.7L5.5 26.5l5.5-1.4A10.5 10.5 0 0 0 26.5 16a10.44 10.44 0 0 0-3-7.5zm-7.5 16a8.7 8.7 0 0 1-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.75 8.75 0 1 1 16 24.5zm4.8-6.5c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1.1-.3.2-.5.1a7.27 7.27 0 0 1-2.1-1.3 7.84 7.84 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.24 5.24 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 13.42 13.42 0 0 0 1.5.6 3.56 3.56 0 0 0 1.6.1 2.75 2.75 0 0 0 1.8-1.3 2.25 2.25 0 0 0 .2-1.3c-.2-.1-.4-.2-.7-.3z" fill="#fff"/></svg>
+      Get Yours on WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- FULLSCREEN VIEWER -->
+<div class="fullscreen-viewer" id="fullscreen-viewer">
+  <button class="fullscreen-close" onclick="closeFullscreen()">✕</button>
+  <button class="fullscreen-nav prev" onclick="navFullscreen(-1)">&#8592;</button>
+  <button class="fullscreen-nav next" onclick="navFullscreen(1)">&#8594;</button>
+  <div class="swipe-panel left" id="swipe-left"><div class="sp-arrow">&#8592;</div><div class="sp-label">Swipe</div></div>
+  <div class="swipe-panel right" id="swipe-right"><div class="sp-arrow">&#8594;</div><div class="sp-label">Swipe</div></div>
+  <div id="fullscreen-content"></div>
+  <div class="fullscreen-caption" id="fullscreen-caption"></div>
+</div>
+
+<script>
+function openPopup(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closePopup(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+document.querySelectorAll('.popup-overlay').forEach(overlay => { overlay.addEventListener('click', function(e) { if (e.target === this) closePopup(this.id); }); });
+
+let fsPhotos = [], fsIndex = 0, fsHintTimer = null;
+function openFullscreen(bag, index) {
+  const gallery = document.getElementById('gallery-' + bag);
+  const photos = gallery.querySelectorAll('.popup-photo');
+  fsPhotos = Array.from(photos).map((p, i) => { const img = p.querySelector('img'); return img ? { src: img.src, label: 'Photo ' + (i+1) } : { src: null, label: 'Photo ' + (i+1) }; });
+  fsIndex = index; renderFullscreen();
+  document.getElementById('fullscreen-viewer').classList.add('active');
+  showSwipePanels();
+}
+function showSwipePanels() {
+  const l = document.getElementById('swipe-left'), r = document.getElementById('swipe-right');
+  if (fsHintTimer) clearTimeout(fsHintTimer);
+  l.classList.add('visible'); r.classList.add('visible');
+  fsHintTimer = setTimeout(() => { l.classList.remove('visible'); r.classList.remove('visible'); }, 2400);
+}
+function renderFullscreen() {
+  const content = document.getElementById('fullscreen-content');
+  const caption = document.getElementById('fullscreen-caption');
+  const photo = fsPhotos[fsIndex];
+  content.innerHTML = photo.src ? '<img src="' + photo.src + '" alt="' + photo.label + '">' : '<div style="color:#888;font-family:Josefin Sans,sans-serif;font-size:11px;letter-spacing:3px;">' + photo.label + '</div>';
+  caption.textContent = (fsIndex + 1) + ' / ' + fsPhotos.length;
+}
+function navFullscreen(dir) { fsIndex = (fsIndex + dir + fsPhotos.length) % fsPhotos.length; renderFullscreen(); }
+function closeFullscreen() { document.getElementById('fullscreen-viewer').classList.remove('active'); }
+
+let touchStartX = 0, touchStartY = 0;
+const fsViewer = document.getElementById('fullscreen-viewer');
+fsViewer.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; touchStartY = e.changedTouches[0].clientY; }, { passive: true });
+fsViewer.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) navFullscreen(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (document.getElementById('fullscreen-viewer').classList.contains('active')) closeFullscreen(); else document.querySelectorAll('.popup-overlay.active').forEach(p => closePopup(p.id)); }
+  if (e.key === 'ArrowRight') navFullscreen(1);
+  if (e.key === 'ArrowLeft') navFullscreen(-1);
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const bag = params.get('bag');
+  if (bag === 'black') setTimeout(() => openPopup('popup-black'), 500);
+  if (bag === 'blue') setTimeout(() => openPopup('popup-blue'), 500);
+});
+</script>
+
+<!-- Chatbot -->
+<div id="chatBtn" onclick="toggleChat()" style="position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:#c9a84c;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-shadow:0 4px 24px rgba(201,168,76,0.5);">
+  <svg id="chatIconOpen" width="22" height="22" fill="none" stroke="#0a0a0a" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <svg id="chatIconClose" style="display:none;" width="20" height="20" fill="none" stroke="#0a0a0a" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</div>
+
+<div id="chatBox" style="display:none;position:fixed;bottom:90px;right:24px;width:min(340px, calc(100vw - 32px));background:#0f0f0f;border:1px solid rgba(201,168,76,0.25);border-radius:16px;z-index:9999;box-shadow:0 16px 60px rgba(0,0,0,0.7);overflow:hidden;font-family:'Montserrat',sans-serif;">
+
+  <!-- Header -->
+  <div style="background:#1a1408;padding:14px 16px;border-bottom:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;gap:10px;">
+    <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="16" height="16" fill="none" stroke="#c9a84c" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+    </div>
+    <div style="flex:1;">
+      <div style="color:#e8d08a;font-size:13px;font-weight:500;letter-spacing:0.06em;">Baglity Assistant</div>
+      <div style="display:flex;align-items:center;gap:4px;margin-top:2px;">
+        <div style="width:6px;height:6px;border-radius:50%;background:#4ade80;"></div>
+        <span style="color:#7ecb8f;font-size:10px;">Online · Replies instantly</span>
+      </div>
+    </div>
+    <span onclick="toggleChat()" style="color:#666;cursor:pointer;font-size:18px;line-height:1;padding:4px;">✕</span>
+  </div>
+
+  <!-- Messages -->
+  <div id="chatMessages" style="height:260px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#0f0f0f;scroll-behavior:smooth;"></div>
+
+  <!-- Contact Popup (hidden by default) -->
+  <div id="contactPopup" style="display:none;position:absolute;bottom:0;left:0;right:0;background:#111;border-top:1px solid rgba(201,168,76,0.3);padding:16px;z-index:10;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span style="color:#e8d08a;font-size:12px;font-weight:500;letter-spacing:0.05em;">Your contact details</span>
+      <span onclick="closeContactPopup()" style="color:#666;cursor:pointer;font-size:16px;">✕</span>
+    </div>
+    <input id="chatName" type="text" placeholder="Your name" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:8px;color:#f5f0e8;font-family:'Montserrat',sans-serif;font-size:11px;padding:9px 12px;outline:none;margin-bottom:8px;box-sizing:border-box;" />
+    <input id="chatEmail" type="email" placeholder="Email or Phone Number" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:8px;color:#f5f0e8;font-family:'Montserrat',sans-serif;font-size:11px;padding:9px 12px;outline:none;margin-bottom:10px;box-sizing:border-box;" />
+    <button onclick="submitContact()" style="width:100%;background:#c9a84c;border:none;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;padding:10px;border-radius:8px;cursor:pointer;letter-spacing:0.08em;">Submit & Send Question</button>
+  </div>
+
+  <!-- Quick Question Chips -->
+  <div style="padding:10px 14px;background:#0d0d0d;border-top:1px solid rgba(201,168,76,0.1);">
+    <div style="font-size:9px;color:#555;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:7px;">Quick questions</div>
+    <div id="quickChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+  </div>
+
+  <!-- Input Area -->
+  <div style="padding:12px 14px;background:#0d0d0d;border-top:1px solid rgba(201,168,76,0.1);display:flex;gap:6px;">
+    <input id="customQuestion" type="text" placeholder="Type your question..." style="flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:8px;color:#f5f0e8;font-family:'Montserrat',sans-serif;font-size:11px;padding:9px 12px;outline:none;" />
+    <button onclick="handleCustomQuestion()" style="background:#c9a84c;border:none;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer;">Send</button>
+  </div>
+
+</div>
+
+<script>
+  const CHAT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzx7yZfvpe_eMBSkSf39cw0NweZU_-PV2blIO-pbVm3n3qpUBM-cpT1u11OTNsFLdKB7g/exec";
+
+  let pendingQuestion = '';
+
+  const faqs = [
+    { q: "Warranty period?",  full: "What is the warranty period?",    a: "All Baglity bags come with a <b>1-year warranty</b> covering manufacturing defects." },
+    { q: "Colors available?", full: "What colors are available?",       a: "We currently offer <b>Black</b> and <b>Blue</b>. More colors coming soon!" },
+    { q: "How to register?",  full: "How do I register my bag?",        a: "Click <b>Activate Your Warranty</b> on our website and fill in your details." },
+    { q: "Where to buy?",     full: "Where can I buy Baglity bags?",    a: "From our store in <b>Coimbatore</b> or contact us via WhatsApp." },
+    { q: "Return policy?",    full: "What is the return policy?",       a: "We accept returns within <b>7 days</b> if unused and in original condition." },
+    { q: "Is it waterproof?", full: "Is the bag waterproof?",           a: "Our bags are <b>water-resistant</b>, designed for light rain and everyday use." },
+    { q: "Contact support?",  full: "How do I contact support?",        a: "Reach us via WhatsApp or email at <b>supportbaglity@gmail.com</b>." },
+  ];
+
+  // Build chips
+  const chipsContainer = document.getElementById('quickChips');
+  faqs.forEach((faq) => {
+    const chip = document.createElement('div');
+    chip.textContent = faq.q;
+    chip.style.cssText = 'background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.22);border-radius:20px;padding:5px 12px;font-size:10px;color:#e8d08a;cursor:pointer;white-space:nowrap;transition:background 0.2s;';
+    chip.onmouseover = () => chip.style.background = 'rgba(201,168,76,0.2)';
+    chip.onmouseout  = () => chip.style.background = 'rgba(201,168,76,0.08)';
+    chip.onclick = () => sendAnswer(faq.full, faq.a);
+    chipsContainer.appendChild(chip);
+  });
+
+  // Add welcome message on load
+  window.addEventListener('load', () => {
+    addMessage("Welcome to Baglity! 👋 Choose a quick question or type your own below.", false);
+  });
+
+  function now() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function addMessage(html, isUser) {
+    const messages = document.getElementById('chatMessages');
+    const wrap = document.createElement('div');
+    wrap.style.cssText = isUser ? 'display:flex;justify-content:flex-end;' : 'display:flex;gap:8px;align-items:flex-end;';
+
+    if (!isUser) {
+      const avatar = document.createElement('div');
+      avatar.style.cssText = 'width:26px;height:26px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+      avatar.innerHTML = '<svg width="11" height="11" fill="none" stroke="#c9a84c" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';
+      wrap.appendChild(avatar);
+    }
+
+    const bubble = document.createElement('div');
+    bubble.style.cssText = isUser
+      ? 'background:rgba(201,168,76,0.16);border:1px solid rgba(201,168,76,0.28);border-radius:12px 12px 2px 12px;padding:10px 13px;max-width:85%;'
+      : 'background:#1a1a1a;border:1px solid rgba(201,168,76,0.12);border-radius:12px 12px 12px 2px;padding:10px 13px;max-width:85%;';
+
+    const text = document.createElement('div');
+    text.innerHTML = html;
+    text.style.cssText = isUser ? 'color:#e8d08a;font-size:11.5px;line-height:1.6;' : 'color:#f5f0e8;font-size:11.5px;line-height:1.6;';
+
+    const time = document.createElement('div');
+    time.textContent = now();
+    time.style.cssText = isUser ? 'color:rgba(201,168,76,0.35);font-size:9px;margin-top:4px;text-align:right;' : 'color:#444;font-size:9px;margin-top:4px;';
+
+    bubble.appendChild(text);
+    bubble.appendChild(time);
+    wrap.appendChild(bubble);
+    messages.appendChild(wrap);
+    messages.scrollTop = messages.scrollHeight;
+    return text;
+  }
+
+  function sendAnswer(question, answer) {
+    addMessage(question, true);
+    setTimeout(() => addMessage(answer, false), 400);
+  }
+
+  function handleCustomQuestion() {
+    const input = document.getElementById('customQuestion');
+    const question = input.value.trim();
+    if (!question) { input.style.border = '1px solid #e07070'; return; }
+    input.style.border = '1px solid rgba(201,168,76,0.2)';
+
+    pendingQuestion = question;
+    addMessage(question, true);
+    input.value = '';
+
+    // Bot reply with button
+    setTimeout(() => {
+      const messages = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;gap:8px;align-items:flex-end;';
+
+      const avatar = document.createElement('div');
+      avatar.style.cssText = 'width:26px;height:26px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+      avatar.innerHTML = '<svg width="11" height="11" fill="none" stroke="#c9a84c" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';
+
+      const bubble = document.createElement('div');
+      bubble.style.cssText = 'background:#1a1a1a;border:1px solid rgba(201,168,76,0.12);border-radius:12px 12px 12px 2px;padding:10px 13px;max-width:85%;';
+      bubble.innerHTML = `
+        <div style="color:#f5f0e8;font-size:11.5px;line-height:1.6;margin-bottom:8px;">
+          Got your question! Please share your contact details so we can reply to you. 😊
+        </div>
+        <button onclick="openContactPopup()" style="background:#c9a84c;border:none;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer;letter-spacing:0.06em;">
+          Add Contact Details →
+        </button>
+        <div style="color:#444;font-size:9px;margin-top:6px;">${now()}</div>
+      `;
+
+      wrap.appendChild(avatar);
+      wrap.appendChild(bubble);
+      messages.appendChild(wrap);
+      messages.scrollTop = messages.scrollHeight;
+    }, 400);
+  }
+
+  function openContactPopup() {
+    document.getElementById('contactPopup').style.display = 'block';
+    document.getElementById('chatName').focus();
+  }
+
+  function closeContactPopup() {
+    document.getElementById('contactPopup').style.display = 'none';
+  }
+
+  async function submitContact() {
+    const nameEl  = document.getElementById('chatName');
+    const emailEl = document.getElementById('chatEmail');
+    const name    = nameEl.value.trim();
+    const email   = emailEl.value.trim();
+
+    if (!name)  { nameEl.style.border = '1px solid #e07070'; nameEl.focus(); return; }
+    if (!email) { emailEl.style.border = '1px solid #e07070'; emailEl.focus(); return; }
+
+    nameEl.style.border  = '1px solid rgba(201,168,76,0.2)';
+    emailEl.style.border = '1px solid rgba(201,168,76,0.2)';
+
+    closeContactPopup();
+
+    const thankMsg = addMessage(`Thanks <b style="color:#c9a84c">${name}</b>! We'll reply to <b style="color:#c9a84c">${email}</b> soon. ✨`, false);
+
+    try {
+      await fetch(CHAT_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ type: 'question', question: pendingQuestion, name, contact: email })
+      });
+    } catch(err) {
+      console.log('Chat save error:', err);
+    }
+
+    nameEl.value  = '';
+    emailEl.value = '';
+    pendingQuestion = '';
+  }
+
+  document.getElementById('customQuestion').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleCustomQuestion();
+  });
+
+  function toggleChat() {
+    const box   = document.getElementById('chatBox');
+    const open  = document.getElementById('chatIconOpen');
+    const close = document.getElementById('chatIconClose');
+    const isOpen = box.style.display === 'none';
+    box.style.display  = isOpen ? 'block' : 'none';
+    open.style.display  = isOpen ? 'none'  : 'block';
+    close.style.display = isOpen ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
